@@ -17,7 +17,7 @@ This repository shows how to pair **runtime guardrails** and **automated CI/CD e
 
 ## What's Included
 
-- **Interactive Browser App (`index.html`):** Zero-setup demo with three tabs:
+- **Interactive Browser App:** Zero-setup demo with three tabs:
   - *Gateway & Governance:* Test tenant-scoped PII/API-key redaction and model routing live.
   - *Eval Harness Scorecard:* Inspect synthetic golden-dataset pass/fail release gates across accuracy, grounding, and latency.
   - *Pricing & WBR Simulator:* Model plan tiers, prepaid credits, model mix, and cache hit rates with a one-click Markdown Weekly Business Review (WBR) export.
