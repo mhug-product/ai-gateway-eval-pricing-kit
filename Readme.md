@@ -2,7 +2,7 @@
 
 A lightweight reference implementation and interactive simulator for operating multi-tenant agentic AI products safely and profitably.
 
-**Live Interactive Demo:** `https://<YOUR-USERNAME>.github.io/ai-gateway-eval-pricing-kit/` *(updated after Step 4)*
+**Live Interactive Demo:** `https://mhug-product.github.io/ai-gateway-eval-pricing-kit/`
 
 ---
 
