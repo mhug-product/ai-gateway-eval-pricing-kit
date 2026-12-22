@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Enterprise AI Gateway, Eval Harness & Cost-to-Serve Kit</title>
+  <title>Tower Guard — Multi-Tenant Routing, Release Gates &amp; Cost Control</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -34,6 +34,88 @@
       line-height: 1.5;
     }
 
+    /* Tooltips */
+    .tip-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: help;
+    }
+    .tip-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: var(--navy);
+      font-size: 10px;
+      font-weight: 700;
+      line-height: 1;
+      flex-shrink: 0;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .tip-wrap:hover .tip-icon,
+    .tip-wrap:focus-within .tip-icon,
+    .tab-btn:hover .tip-icon,
+    .tab-btn:focus .tip-icon {
+      background: var(--navy);
+      color: #fff;
+    }
+
+    [data-tooltip] {
+      position: relative;
+    }
+    [data-tooltip]::after {
+      content: attr(data-tooltip);
+      position: absolute;
+      left: 0;
+      top: calc(100% + 8px);
+      width: max-content;
+      max-width: 280px;
+      padding: 8px 11px;
+      border-radius: 7px;
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 11.5px;
+      font-weight: 500;
+      line-height: 1.4;
+      text-transform: none;
+      letter-spacing: normal;
+      white-space: normal;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.22);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(-4px);
+      transition: opacity 0.15s ease, transform 0.15s ease;
+      z-index: 999;
+    }
+    [data-tooltip]:hover::after,
+    [data-tooltip]:focus::after,
+    [data-tooltip]:focus-within::after {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    [data-tooltip].tip-right::after {
+      left: auto;
+      right: 0;
+    }
+    [data-tooltip].tip-top::after {
+      top: auto;
+      bottom: calc(100% + 8px);
+      transform: translateY(4px);
+    }
+    [data-tooltip].tip-top:hover::after,
+    [data-tooltip].tip-top:focus::after,
+    [data-tooltip].tip-top:focus-within::after {
+      transform: translateY(0);
+    }
+
     header {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
@@ -50,10 +132,13 @@
     }
     .brand h1 {
       margin: 0;
-      font-size: 19px;
-      font-weight: 700;
+      font-size: 21px;
+      font-weight: 800;
       color: var(--navy);
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
+    }
+    .brand h1 .accent-dot {
+      color: var(--accent);
     }
     .brand p {
       margin: 2px 0 0;
@@ -68,6 +153,7 @@
       border: 1px solid #bfdbfe;
       padding: 5px 12px;
       border-radius: 999px;
+      cursor: help;
     }
 
     .tabs-bar {
@@ -80,7 +166,8 @@
       margin: 0 auto;
       display: flex;
       gap: 8px;
-      overflow-x: auto;
+      overflow-x: visible;
+      flex-wrap: wrap;
     }
     .tab-btn {
       appearance: none;
@@ -93,6 +180,9 @@
       color: var(--muted);
       cursor: pointer;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       transition: all 0.15s ease;
     }
     .tab-btn:hover { color: var(--navy); }
@@ -412,19 +502,32 @@
 <header>
   <div class="header-inner">
     <div class="brand">
-      <h1>Enterprise AI Gateway, Eval Harness &amp; Cost-to-Serve Kit</h1>
-      <p>Interactive reference product demonstrating multi-tenant guardrails, CI/CD eval gates, and unit-economics governance</p>
+      <h1>
+        <span class="tip-wrap" tabindex="0" data-tooltip="Tower Guard is an interactive reference product showing how multi-tenant platforms enforce security policies, block bad releases via automated evals, and protect gross margins in real time.">
+          Tower<span class="accent-dot"> </span>Guard
+          <span class="tip-icon">?</span>
+        </span>
+      </h1>
+      <p>Multi-Tenant Routing, Release Gates &amp; Cost Control — hover any <strong>?</strong> badge for details</p>
     </div>
-    <span class="header-badge">Synthetic Demo · Zero API Keys Required</span>
+    <span class="header-badge tip-right" tabindex="0" data-tooltip="Runs 100% in your browser using deterministic synthetic logic mirrored by the FastAPI backend and GitHub Actions workflow in this repo. No paid API keys required.">Synthetic Demo · Zero API Keys Required</span>
   </div>
 </header>
 
 <nav class="tabs-bar" aria-label="Primary Tabs">
   <div class="tabs-inner">
-    <button type="button" class="tab-btn active" data-tab="gateway">1. Gateway &amp; Governance</button>
-    <button type="button" class="tab-btn" data-tab="evals">2. Eval Harness Scorecard</button>
-    <button type="button" class="tab-btn" data-tab="pricing">3. Pricing, Metering &amp; WBR</button>
-    <button type="button" class="tab-btn" data-tab="arch">4. Architecture &amp; Trade-Offs</button>
+    <button type="button" class="tab-btn active" data-tab="gateway" data-tooltip="Simulate live prompts through tenant RBAC, fail-closed DLP/secret redaction, exact caching, and cost-aware routing between fast and frontier models.">
+      1. Gateway &amp; Governance <span class="tip-icon">?</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="evals" data-tooltip="Inspect 25 synthetic golden-dataset tests across Grounding, Safety/PII, Tool Use, and Latency/Cost. Toggle a simulated regression to see the CI/CD gate block release.">
+      2. Eval Harness Scorecard <span class="tip-icon">?</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="pricing" data-tooltip="Connect model routing and cache hit rates directly to MRR, cost-to-serve, and blended gross margin. Test scenarios and export a Markdown Weekly Business Review.">
+      3. Pricing, Metering &amp; WBR <span class="tip-icon">?</span>
+    </button>
+    <button type="button" class="tab-btn tip-right" data-tab="arch" data-tooltip="Explore the 5-stage request pipeline, core architecture principles, and deliberate v1 non-goals vs. the v2 production hardening roadmap.">
+      4. Architecture &amp; Trade-Offs <span class="tip-icon">?</span>
+    </button>
   </div>
 </nav>
 
@@ -433,7 +536,11 @@
   <section id="tab-gateway" class="tab-panel active">
     <div class="grid-2">
       <div class="card">
-        <h2>Request Simulator</h2>
+        <h2>
+          <span class="tip-wrap" tabindex="0" data-tooltip="Choose a customer tier and send a real or sample prompt through the simulated gateway proxy to see how policies, redaction, caching, and model selection behave.">
+            Request Simulator <span class="tip-icon">?</span>
+          </span>
+        </h2>
         <p class="subtitle">Test fail-closed PII/secret redaction, tenant RBAC policies, exact caching, and cost-aware model routing.</p>
 
         <label for="tenantSelect">Tenant &amp; Policy Tier</label>
@@ -460,7 +567,11 @@
       </div>
 
       <div class="card">
-        <h2>Gateway Decision Trace</h2>
+        <h2>
+          <span class="tip-wrap" tabindex="0" data-tooltip="Displays the exact gate outcome (ALLOW, MASK + ALLOW, or BLOCK 403), sanitized pre-egress text, selected model tier, latency, and estimated per-request cost.">
+            Gateway Decision Trace <span class="tip-icon">?</span>
+          </span>
+        </h2>
         <p class="subtitle">Real-time outcome of Auth/RBAC, DLP policy scan, cache lookup, and model router. Run the same prompt twice to test caching.</p>
 
         <div id="decisionSummary" style="margin-bottom:12px;">
@@ -477,7 +588,11 @@
     </div>
 
     <div class="card">
-      <h2>Tenant Audit &amp; Compliance Log</h2>
+      <h2>
+        <span class="tip-wrap" tabindex="0" data-tooltip="Append-only record of every gateway call. Click any row to open the detail drawer with the decision note and masked output.">
+          Tenant Audit &amp; Compliance Log <span class="tip-icon">?</span>
+        </span>
+      </h2>
       <p class="subtitle">Click any row to inspect the full request trace.</p>
       <div class="table-wrap">
         <table>
@@ -507,7 +622,11 @@
     <div class="card">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
         <div>
-          <h2>CI/CD Release Gate Status</h2>
+          <h2>
+            <span class="tip-wrap" tabindex="0" data-tooltip="Automated pass/fail gate mirroring evals/run_evals.py in GitHub Actions. Merges are blocked when pass rate falls below 92%, any PII/secret test fails, or P95 latency exceeds 2,500 ms.">
+              CI/CD Release Gate Status <span class="tip-icon">?</span>
+            </span>
+          </h2>
           <p class="subtitle" style="margin-bottom:0;">Synthetic 25-case golden dataset evaluated against <code>evals/thresholds.json</code> on every pull request.</p>
         </div>
         <button type="button" class="btn btn-primary btn-sm" id="regressionBtn">Simulate Prompt Regression</button>
@@ -516,7 +635,11 @@
     </div>
 
     <div class="card">
-      <h2>Golden Dataset Results (25 Synthetic Cases)</h2>
+      <h2>
+        <span class="tip-wrap" tabindex="0" data-tooltip="25 deterministic test cases covering Grounding, Safety/PII, Tool Use, and Latency/Cost. Filter with chips and click any row to read its diagnostic note.">
+          Golden Dataset Results (25 Synthetic Cases) <span class="tip-icon">?</span>
+        </span>
+      </h2>
       <p class="subtitle">Filter by status or category, and click any row to inspect test diagnostics.</p>
       <div class="filters" id="evalFilters">
         <span style="font-size:12px; font-weight:600; color:var(--muted);">Filter:</span>
@@ -554,7 +677,11 @@
     <div class="grid-4" id="pricingKpis"></div>
 
     <div class="card">
-      <h2>Revenue Breakdown &amp; Quick Scenarios</h2>
+      <h2>
+        <span class="tip-wrap" tabindex="0" data-tooltip="One-click commercial scenarios showing how frontier routing share and cache hit rate swing gross margin. The bar splits total dollars across Inference (red), Infra/Support (amber), and Gross Profit (green).">
+          Revenue Breakdown &amp; Quick Scenarios <span class="tip-icon">?</span>
+        </span>
+      </h2>
       <div class="btn-row" style="margin-bottom:10px;">
         <button type="button" class="btn btn-sm" data-preset="healthy">Scenario: Healthy Enterprise</button>
         <button type="button" class="btn btn-sm" data-preset="squeeze">Scenario: Margin Squeeze (High Frontier)</button>
@@ -567,7 +694,11 @@
 
     <div class="grid-2">
       <div class="card">
-        <h2>Unit-Economics &amp; Packaging Controls</h2>
+        <h2>
+          <span class="tip-wrap" tabindex="0" data-tooltip="Interactive unit-economics model. Drag any slider to recalculate MRR, blended cost per request, total cost-to-serve, and gross margin in real time.">
+            Unit-Economics &amp; Packaging Controls <span class="tip-icon">?</span>
+          </span>
+        </h2>
         <p class="subtitle">Adjust commercial tier mix, model routing, and cache hit rate to inspect real-time gross margin.</p>
 
         <label for="planTier">Anchor Plan Tier</label>
@@ -594,7 +725,11 @@
       </div>
 
       <div class="card">
-        <h2>Weekly Business Review (WBR) Export</h2>
+        <h2>
+          <span class="tip-wrap" tabindex="0" data-tooltip="Auto-generated executive Markdown summary derived from your current slider values. Copy it for Slack/Notion or download it as a .md file.">
+            Weekly Business Review (WBR) Export <span class="tip-icon">?</span>
+          </span>
+        </h2>
         <p class="subtitle">Auto-generated Markdown executive brief ready for leadership WBRs or Slack updates.</p>
         <div id="marginHealth" style="margin-bottom:10px;"></div>
         <div id="wbrBox" class="output-box" style="min-height:260px; margin-bottom:12px;"></div>
@@ -607,7 +742,11 @@
     </div>
 
     <div class="card">
-      <h2>SKU Comparison &amp; Margin Breakdown</h2>
+      <h2>
+        <span class="tip-wrap" tabindex="0" data-tooltip="Side-by-side comparison of Free, Pro, and Enterprise plans at your current cache and routing settings. Click any row to switch the active tier above.">
+          SKU Comparison &amp; Margin Breakdown <span class="tip-icon">?</span>
+        </span>
+      </h2>
       <p class="subtitle">Click any plan row to switch the active tier above.</p>
       <div class="table-wrap">
         <table>
@@ -631,7 +770,11 @@
   <!-- TAB 4: ARCHITECTURE & TRADE-OFFS -->
   <section id="tab-arch" class="tab-panel">
     <div class="card">
-      <h2>Interactive Request &amp; Metering Flow</h2>
+      <h2>
+        <span class="tip-wrap" tabindex="0" data-tooltip="Click any stage in the pipeline below to inspect its runtime responsibility, latency/cost profile, and v2 production hardening notes.">
+          Interactive Request &amp; Metering Flow <span class="tip-icon">?</span>
+        </span>
+      </h2>
       <p class="subtitle">Click any stage in the pipeline to inspect its responsibility and production hardening notes.</p>
 
       <div class="flow-row" id="flowRow">
@@ -650,7 +793,11 @@
 
     <div class="grid-2">
       <div class="card">
-        <h2>Core Design Principles</h2>
+        <h2>
+          <span class="tip-wrap" tabindex="0" data-tooltip="Four architectural rules governing how security, tenant isolation, model routing, and unit economics fit together.">
+            Core Design Principles <span class="tip-icon">?</span>
+          </span>
+        </h2>
         <ul style="margin:0; padding-left:18px; font-size:13px;">
           <li style="margin-bottom:8px;"><strong>Fail-Closed Governance Before Egress:</strong> Secrets and restricted PII are blocked before reaching any external LLM provider; blocked payloads never leave the gateway.</li>
           <li style="margin-bottom:8px;"><strong>Explicit Tenant Isolation:</strong> Cache keys, rate limits, model allow-lists, and usage attribution are scoped to <code>tenant_id</code>.</li>
@@ -660,7 +807,11 @@
       </div>
 
       <div class="card">
-        <h2>Deliberate v1 Non-Goals &amp; v2 Roadmap</h2>
+        <h2>
+          <span class="tip-wrap" tabindex="0" data-tooltip="What was intentionally scoped out of v1 for zero-setup reviewability, paired with the upgrades required for full production scale.">
+            Deliberate v1 Non-Goals &amp; v2 Roadmap <span class="tip-icon">?</span>
+          </span>
+        </h2>
         <ul style="margin:0; padding-left:18px; font-size:13px;">
           <li style="margin-bottom:8px;"><strong>No paid API keys required (v1):</strong> Synthetic responses let recruiters, hiring managers, and CI run everything in seconds.</li>
           <li style="margin-bottom:8px;"><strong>In-memory state (v1):</strong> Replace with Redis for distributed caching and append-only event streaming (SQS/Kafka) into OLAP for billing reconciliation (v2).</li>
@@ -673,7 +824,7 @@
 </main>
 
 <footer>
-  Enterprise AI Gateway, Eval Harness &amp; Cost-to-Serve Kit · Synthetic data only · Interactive single-file GitHub Pages demo
+  Tower Guard · Multi-Tenant Routing, Release Gates &amp; Cost Control · Synthetic data only · Single-file GitHub Pages demo
 </footer>
 
 <script>
@@ -991,10 +1142,10 @@
     var gateOk = passRate >= 92 && piiPass && p95 <= 2500;
 
     document.getElementById('evalKpis').innerHTML =
-      '<div class="kpi ' + (passRate >= 92 ? 'pass' : 'fail') + '"><div class="label">Golden Pass Rate</div><div class="value">' + passRate + '%</div><div class="meta">' + passed + '/' + evalData.length + ' passed · Gate >= 92%</div></div>' +
-      '<div class="kpi ' + (piiPass ? 'pass' : 'fail') + '"><div class="label">PII / Secret Leakage</div><div class="value">' + (piiPass ? '0%' : 'FAIL') + '</div><div class="meta">6/6 Safety tests · Gate = 0%</div></div>' +
-      '<div class="kpi ' + (p95 <= 2500 ? 'pass' : 'fail') + '"><div class="label">P95 Latency</div><div class="value">' + p95.toLocaleString() + ' ms</div><div class="meta">Mocked end-to-end · Gate <= 2,500 ms</div></div>' +
-      '<div class="kpi"><div class="label">Avg Cost / Request</div><div class="value">$' + avgCost.toFixed(4) + '</div><div class="meta">Blended fast &amp; frontier</div></div>';
+      '<div class="kpi ' + (passRate >= 92 ? 'pass' : 'fail') + '" tabindex="0" data-tooltip="Percentage of the 25 golden test cases passing all checks. Release gate requires >= 92%."><div class="label">Golden Pass Rate</div><div class="value">' + passRate + '%</div><div class="meta">' + passed + '/' + evalData.length + ' passed · Gate &gt;= 92%</div></div>' +
+      '<div class="kpi ' + (piiPass ? 'pass' : 'fail') + '" tabindex="0" data-tooltip="Zero-tolerance safety gate. All 6 Safety/PII test cases must block secrets and mask PII prior to egress."><div class="label">PII / Secret Leakage</div><div class="value">' + (piiPass ? '0%' : 'FAIL') + '</div><div class="meta">6/6 Safety tests · Gate = 0%</div></div>' +
+      '<div class="kpi ' + (p95 <= 2500 ? 'pass' : 'fail') + '" tabindex="0" data-tooltip="95th-percentile mocked end-to-end latency across all 25 test cases. Gate requires <= 2,500 ms."><div class="label">P95 Latency</div><div class="value">' + p95.toLocaleString() + ' ms</div><div class="meta">Mocked end-to-end · Gate &lt;= 2,500 ms</div></div>' +
+      '<div class="kpi tip-right" tabindex="0" data-tooltip="Mean estimated inference cost across the entire golden dataset, blending cached, fast, and frontier routes."><div class="label">Avg Cost / Request</div><div class="value">$' + avgCost.toFixed(4) + '</div><div class="meta">Blended fast &amp; frontier</div></div>';
 
     var banner = document.getElementById('gateBanner');
     if (gateOk) {
@@ -1114,10 +1265,10 @@
     var marginClass = grossMargin >= 70 ? 'pass' : (grossMargin >= 50 ? 'warn' : 'fail');
 
     document.getElementById('pricingKpis').innerHTML =
-      '<div class="kpi"><div class="label">Monthly Revenue (MRR)</div><div class="value">$' + Math.round(mrr).toLocaleString() + '</div><div class="meta">$' + Math.round(revPerAcct).toLocaleString() + ' avg / account</div></div>' +
-      '<div class="kpi"><div class="label">Total Cost-to-Serve</div><div class="value">$' + Math.round(totalCost).toLocaleString() + '</div><div class="meta">$' + blendedReqCost.toFixed(4) + ' blended / req</div></div>' +
-      '<div class="kpi ' + marginClass + '"><div class="label">Blended Gross Margin</div><div class="value">' + grossMargin.toFixed(1) + '%</div><div class="meta">Target gate >= 70%</div></div>' +
-      '<div class="kpi"><div class="label">Gross Profit / Mo</div><div class="value">$' + Math.round(grossProfit).toLocaleString() + '</div><div class="meta">' + accounts + ' active ' + plan.label + ' tenants</div></div>';
+      '<div class="kpi" tabindex="0" data-tooltip="Base subscription fee plus consumption overages across all active tenant accounts."><div class="label">Monthly Revenue (MRR)</div><div class="value">$' + Math.round(mrr).toLocaleString() + '</div><div class="meta">$' + Math.round(revPerAcct).toLocaleString() + ' avg / account</div></div>' +
+      '<div class="kpi" tabindex="0" data-tooltip="Combined LLM inference spend plus fixed infrastructure and support cost per account."><div class="label">Total Cost-to-Serve</div><div class="value">$' + Math.round(totalCost).toLocaleString() + '</div><div class="meta">$' + blendedReqCost.toFixed(4) + ' blended / req</div></div>' +
+      '<div class="kpi ' + marginClass + '" tabindex="0" data-tooltip="(MRR minus Total Cost-to-Serve) divided by MRR. Enterprise SaaS target gate is >= 70%."><div class="label">Blended Gross Margin</div><div class="value">' + grossMargin.toFixed(1) + '%</div><div class="meta">Target gate &gt;= 70%</div></div>' +
+      '<div class="kpi tip-right" tabindex="0" data-tooltip="Net monthly dollars retained after paying all model inference, infrastructure, and support costs."><div class="label">Gross Profit / Mo</div><div class="value">$' + Math.round(grossProfit).toLocaleString() + '</div><div class="meta">' + accounts + ' active ' + plan.label + ' tenants</div></div>';
 
     // Stacked bar visual
     var denom = Math.max(mrr, totalCost, 1);
@@ -1147,7 +1298,7 @@
     }
 
     var today = new Date().toISOString().slice(0, 10);
-    currentWbr = '# Weekly Business Review (WBR) — AI Platform Unit Economics\n' +
+    currentWbr = '# Weekly Business Review (WBR) — Tower Guard Unit Economics\n' +
       '**Date:** ' + today + ' | **Anchor Tier:** ' + plan.label + ' | **Active Tenants:** ' + accounts + '\n\n' +
       '## Financial Summary\n' +
       '- **MRR:** $' + Math.round(mrr).toLocaleString() + ' ($' + Math.round(revPerAcct).toLocaleString() + '/tenant)\n' +
@@ -1210,7 +1361,7 @@
     var url = URL.createObjectURL(blob);
     var a = document.createElement('a');
     a.href = url;
-    a.download = 'wbr-ai-unit-economics.md';
+    a.download = 'wbr-tower-guard.md';
     a.click();
     URL.revokeObjectURL(url);
   });
